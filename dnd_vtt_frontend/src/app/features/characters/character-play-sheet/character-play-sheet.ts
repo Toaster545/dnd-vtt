@@ -58,6 +58,7 @@ import {
 } from '../../../shared/components/avatar-creator-dialog/avatar-creator-dialog';
 import {
   equippedItems,
+  activeMagicItems,
   attunementActive,
   reachableGrants,
   resolveCharacterFeatPicks,
@@ -787,6 +788,13 @@ export class CharacterPlaySheetComponent {
         },
       });
     }
+    const bonusSlots: Record<string, number> = {};
+    for (const item of activeMagicItems(char.equipment, this.itemsAll()))
+      for (const effect of item.effects ?? [])
+        if (effect.type === 'bonus_spell_slot') {
+          const level = String(effect.value ?? 1);
+          bonusSlots[level] = (bonusSlots[level] ?? 0) + 1;
+        }
     return resolveSpellcasting({
       characterLevel: char.level,
       abilityScores: char.ability_scores,
@@ -806,6 +814,7 @@ export class CharacterPlaySheetComponent {
         spellIndex: g.spellIndex,
         sourceName: g.sourceName,
       })),
+      bonusSpellSlots: bonusSlots,
     });
   });
 

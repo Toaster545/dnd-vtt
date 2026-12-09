@@ -264,8 +264,21 @@ export class CharacterStatsService {
       ),
       mods,
     );
+    // An item that replaces the unarmored base of 10 (e.g. Ward Tattoo: 12 + Dex) — the best
+    // active one wins, and it only ever raises the base.
+    const unarmoredBaseAc = Math.max(
+      10,
+      ...activeEffects(
+        allEffects.filter((e) => e.type === 'unarmored_base_ac'),
+        equipment,
+        items,
+      ).map((e) => e.value ?? 10),
+    );
     const computed_ac =
-      baseArmorClass(equipment, items, mods.dexterity) + conditionalAcBonus + unarmoredBonus;
+      baseArmorClass(equipment, items, mods.dexterity) +
+      (unarmoredBaseAc - 10) +
+      conditionalAcBonus +
+      unarmoredBonus;
 
     const untrainedSkillBonus = allEffects
       .filter((effect) => effect.type === 'untrained_skill_bonus')

@@ -1,0 +1,22 @@
+{
+  "index": "ward-tattoo",
+  "name": "Ward Tattoo",
+  "type": "gear",
+  "category": "Wondrous Item",
+  "damage": null,
+  "damage_type": null,
+  "properties": [],
+  "weight": 0,
+  "cost": "Magic item",
+  "image_url": "/icons/shield-echoes.svg",
+  "description": "While you aren't wearing armor, your base Armor Class is 12 + your Dexterity modifier. You can still use a shield.",
+  "rarity": "rare",
+  "requires_attunement": true,
+  "effects": [
+    {
+      "type": "unarmored_base_ac",
+      "value": 12,
+      "condition": "no_armor"
+    }
+  ]
+}
