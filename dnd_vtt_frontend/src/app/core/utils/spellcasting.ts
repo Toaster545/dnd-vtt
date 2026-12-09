@@ -64,6 +64,8 @@ export interface SpellcastingResolverInput {
   feats?: SpellcastingFeatSelection[];
   spellChoices?: Record<string, string[]>;
   grantedSpells?: SpellcastingGrantedSpell[];
+  // Extra slots from equipped magic items (e.g. Spellwell Tattoo), keyed by slot level.
+  bonusSpellSlots?: Record<string, number>;
 }
 
 export interface SpellValidationError {
@@ -1084,6 +1086,21 @@ function slotPools(
   }
   const dragonmark = dragonmarkSlotPool(input);
   if (dragonmark) pools.push(dragonmark);
+  const bonus = Object.entries(input.bonusSpellSlots ?? {}).filter(([, count]) => count > 0);
+  if (bonus.length) {
+    const normalPool = pools.find((pool) => pool.type === 'normal');
+    if (normalPool) {
+      for (const [level, count] of bonus)
+        normalPool.slots[level] = (normalPool.slots[level] ?? 0) + count;
+    } else {
+      pools.push({
+        key: 'spellcasting',
+        name: 'Spell Slots',
+        type: 'normal',
+        slots: Object.fromEntries(bonus),
+      });
+    }
+  }
   return pools;
 }
 

@@ -1,0 +1,21 @@
+{
+  "index": "spellwell-tattoo",
+  "name": "Spellwell Tattoo",
+  "type": "gear",
+  "category": "Wondrous Item",
+  "damage": null,
+  "damage_type": null,
+  "properties": [],
+  "weight": 0,
+  "cost": "Magic item",
+  "image_url": "/icons/shield-echoes.svg",
+  "description": "You gain one additional 1st-level spell slot, which you regain when you finish a Long Rest.",
+  "rarity": "uncommon",
+  "requires_attunement": true,
+  "effects": [
+    {
+      "type": "bonus_spell_slot",
+      "value": 1
+    }
+  ]
+}
