@@ -1,0 +1,36 @@
+{
+  "index": "carrion-crawler",
+  "name": "Carrion Crawler",
+  "size": "Large",
+  "type": "monstrosity",
+  "alignment": "unaligned",
+  "armor_class": 13,
+  "armor_class_desc": "natural armor",
+  "hit_points": 51,
+  "hit_dice": "6d10 + 18",
+  "speed": { "walk": 30, "climb": 30 },
+  "ability_scores": {
+    "strength": 14,
+    "dexterity": 13,
+    "constitution": 16,
+    "intelligence": 1,
+    "wisdom": 12,
+    "charisma": 5
+  },
+  "initiative_bonus": 1,
+  "skills": { "Stealth": 5 },
+  "senses": { "darkvision": 60, "passive_perception": 11 },
+  "languages": [],
+  "challenge_rating": "2",
+  "xp": 450,
+  "traits": [
+    { "name": "Spider Climb", "description": "The carrion crawler can climb difficult surfaces, including along ceilings, without needing to make an ability check." }
+  ],
+  "actions": [
+    { "name": "Multiattack", "description": "The carrion crawler makes two Tentacles attacks and one Bite attack." },
+    { "name": "Tentacles", "description": "Melee Attack Roll: +8, reach 10 ft. Hit: 4 (1d4 + 2) Poison damage. Constitution Saving Throw: DC 13. Failure: The target has the Poisoned condition for 1 hour. Until this poison ends, the target also has the Paralyzed condition. The target repeats the save at the end of each of its turns, ending the effect on itself on a success." },
+    { "name": "Bite", "description": "Melee Attack Roll: +4, reach 5 ft. Hit: 7 (2d4 + 2) Piercing damage." }
+  ],
+  "description": "A many-legged scavenger that stalks dungeons and caverns, paralyzing prey with venomous tentacles before dragging it off to feed.",
+  "source": { "code": "XMM", "book": "Monster Manual", "edition": 2024, "srd_5_2_1": false, "rules_text": "reference-only" }
+}
