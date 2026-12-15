@@ -1,0 +1,37 @@
+{
+  "index": "quaggoth",
+  "name": "Quaggoth",
+  "size": "Large",
+  "type": "humanoid",
+  "alignment": "chaotic neutral",
+  "armor_class": 13,
+  "armor_class_desc": "natural armor",
+  "hit_points": 45,
+  "hit_dice": "6d10 + 12",
+  "speed": { "walk": 30, "climb": 30 },
+  "ability_scores": {
+    "strength": 17,
+    "dexterity": 12,
+    "constitution": 16,
+    "intelligence": 6,
+    "wisdom": 12,
+    "charisma": 7
+  },
+  "initiative_bonus": 1,
+  "skills": { "Athletics": 5 },
+  "damage_immunities": ["poison"],
+  "condition_immunities": ["poisoned"],
+  "senses": { "darkvision": 120, "passive_perception": 10 },
+  "languages": ["Undercommon"],
+  "challenge_rating": "2",
+  "xp": 450,
+  "traits": [
+    { "name": "Wounded Fury", "description": "While it is Bloodied, the quaggoth has Advantage on attack rolls and its Claw attacks deal an extra 7 (2d6) damage." }
+  ],
+  "actions": [
+    { "name": "Multiattack", "description": "The quaggoth makes two Claw attacks." },
+    { "name": "Claw", "description": "Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d6 + 4) Slashing damage." }
+  ],
+  "description": "A shaggy, bear-like Underdark brute, often enslaved by drow and duergar, that grows more ferocious as it is wounded.",
+  "source": { "code": "XMM", "book": "Monster Manual", "edition": 2024, "srd_5_2_1": false, "rules_text": "reference-only" }
+}

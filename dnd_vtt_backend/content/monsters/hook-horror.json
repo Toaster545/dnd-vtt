@@ -1,0 +1,36 @@
+{
+  "index": "hook-horror",
+  "name": "Hook Horror",
+  "size": "Large",
+  "type": "monstrosity",
+  "alignment": "unaligned",
+  "armor_class": 15,
+  "armor_class_desc": "natural armor",
+  "hit_points": 75,
+  "hit_dice": "10d10 + 20",
+  "speed": { "walk": 30, "climb": 30 },
+  "ability_scores": {
+    "strength": 18,
+    "dexterity": 10,
+    "constitution": 15,
+    "intelligence": 6,
+    "wisdom": 12,
+    "charisma": 7
+  },
+  "initiative_bonus": 0,
+  "skills": { "Perception": 3 },
+  "senses": { "blindsight": 60, "darkvision": 120, "passive_perception": 13 },
+  "languages": ["Hook Horror"],
+  "challenge_rating": "3",
+  "xp": 700,
+  "traits": [
+    { "name": "Echolocation", "description": "The hook horror can't use its Blindsight while it has the Deafened condition." },
+    { "name": "Keen Hearing", "description": "The hook horror has Advantage on Wisdom (Perception) checks that rely on hearing." }
+  ],
+  "actions": [
+    { "name": "Multiattack", "description": "The hook horror makes two Hook attacks." },
+    { "name": "Hook", "description": "Melee Attack Roll: +6, reach 10 ft. Hit: 11 (2d6 + 4) Piercing damage." }
+  ],
+  "description": "A vulture-headed subterranean predator that locates prey by sound and tears it apart with massive hooked limbs.",
+  "source": { "code": "XMM", "book": "Monster Manual", "edition": 2024, "srd_5_2_1": false, "rules_text": "reference-only" }
+}
