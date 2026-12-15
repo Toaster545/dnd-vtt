@@ -1,0 +1,36 @@
+name: Download monster tokens
+
+# Manual only: monster token art is gitignored, so after a PR adds monsters, run this from the
+# Actions tab to fetch the missing art onto the server. No restart needed (uploads/ is served
+# straight from disk).
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Re-download every token, not just the missing ones
+        type: boolean
+        default: false
+
+jobs:
+  download:
+    runs-on: self-hosted
+    steps:
+      # clean:false — the default would run `git clean -ffdx` and wipe gitignored data
+      # (database, uploads, .env) on this machine. See deploy.yml.
+      - uses: actions/checkout@v4
+        with:
+          clean: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # The script needs `sharp`, which the deploy workflow has already installed. Install again
+      # only if node_modules is missing (e.g. a fresh runner).
+      - name: Ensure backend dependencies
+        working-directory: dnd_vtt_backend
+        run: test -d node_modules/sharp || npm ci
+
+      - name: Download monster token art
+        working-directory: dnd_vtt_backend
+        run: node scripts/download-monster-tokens.mjs ${{ inputs.force && '--force' || '' }}
